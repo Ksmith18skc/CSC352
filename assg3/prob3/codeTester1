@@ -1,0 +1,48 @@
+#!/bin/bash
+# File: codeTester1.bash
+# Autheor: Kory Smith
+
+
+# This script is used to test the code for problem 3 of assignment 3.
+# This bash script runs test1, test2 and test3 on the count program.
+
+
+# Test 1
+test_file="/home/korysmith/352ass/assg3/prob3/test1"
+echo "Test File test1"
+./count < $test_file > myOut 2> myErr
+echo $? >> myOut
+./exCount < $test_file > exOut 2> exErr
+echo $? >> exOut
+echo "stdout diffs:"
+diff myOut exOut
+echo "stderr diffs:"
+diff myErr exErr
+echo ""
+
+# Test 2
+test_file="/home/korysmith/352ass/assg3/prob3/test2"
+echo "Test File test2"
+./count < $test_file > myOut 2> myErr
+echo $? >> myOut
+./exCount < $test_file > exOut 2> exErr
+echo $? >> exOut
+echo "stdout diffs:"
+diff myOut exOut
+echo "stderr diffs:"
+diff myErr exErr
+echo ""
+
+# Test 3
+test_file="/home/korysmith/352ass/assg3/prob3/test3"
+echo "Test File test3"
+./count < $test_file > myOut 2> myErr
+echo $? >> myOut
+./exCount < $test_file > exOut 2> exErr
+echo $? >> exOut
+echo "stdout diffs:"
+diff myOut exOut
+echo "stderr diffs:"
+diff myErr exErr
+echo ""
+

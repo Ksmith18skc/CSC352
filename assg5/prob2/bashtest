@@ -1,0 +1,66 @@
+#!/bin/bash
+
+# Create a temporary directory for the test outputs
+mkdir -p temp_outputs
+
+# List of test cases
+test_cases=(
+    "12 128 23 97"
+    "34 23 19835 257 87"
+    "176"
+    "982 83"
+    "" # Empty line
+    "  " # Line with only spaces
+    "-10 20" # Negative number
+    "hello world" # Non-integer input
+    "42 13 100abc" # Mixed valid and invalid
+    "0 0 0" # Zeros
+    "2147483647 1" # Large values
+    "-10 20 2 $ 5" # Special Character
+    "1 2 3 4 5 6 7 8 9 10" # Multiple valid integers
+    " " # Single space
+    "0" # Single zero
+    "1234567890" # Large single integer
+    "999999999 888888888 777777777" # Large values on the same line
+    "42a" # Valid integer followed by a letter
+    "3.14" # Floating-point number (invalid for this program)
+    "1 2 3\t4 5" # Mixed spaces and tab characters
+    "   5   10 15    " # Leading and trailing spaces
+    "1000000000 1000000000 1000000000" # Sum exceeds the range of int (overflow test)
+    "a b c d e" # Multiple non-integer characters
+    "9223372036854775807" # Large number at the limit of 64-bit integer range
+    "\t" # Tab character only
+    "1\n2\n3" # Numbers separated by newlines (invalid for this format)
+)
+
+# Run each test case
+for i in "${!test_cases[@]}"; do
+    echo "Test case $((i + 1)): \"${test_cases[i]}\""
+    
+    # Run sumLine and capture output, error, and return code
+    echo "${test_cases[i]}" | ./sumLine > temp_outputs/out_sumLine.txt 2> temp_outputs/err_sumLine.txt
+    sumLine_return=$?
+
+    # Run exSumLine and capture output, error, and return code
+    echo "${test_cases[i]}" | ./exSumLine > temp_outputs/out_exSumLine.txt 2> temp_outputs/err_exSumLine.txt
+    exSumLine_return=$?
+
+    # Compare outputs and return codes
+    if diff temp_outputs/out_sumLine.txt temp_outputs/out_exSumLine.txt > /dev/null && \
+       diff temp_outputs/err_sumLine.txt temp_outputs/err_exSumLine.txt > /dev/null && \
+       [ $sumLine_return -eq $exSumLine_return ]; then
+        echo "PASS"
+    else
+        echo "FAIL"
+        echo "Output differences:"
+        diff temp_outputs/out_sumLine.txt temp_outputs/out_exSumLine.txt
+        diff temp_outputs/err_sumLine.txt temp_outputs/err_exSumLine.txt
+        echo "Return code difference: sumLine ($sumLine_return), exSumLine ($exSumLine_return)"
+    fi
+
+    echo ""
+done
+
+# Clean up temporary files
+	rm -r temp_outputs
+
